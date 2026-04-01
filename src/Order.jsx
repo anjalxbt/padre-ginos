@@ -14,6 +14,21 @@ export default function Order() {
   const [cart, setCart] = useState([]);
   const [loading, setLoading] = useState(true);
 
+  async function checkout() {
+    setLoading(true);
+
+    await fetch("/api/order", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ cart }),
+    });
+
+    setCart([]);
+    setLoading(false);
+  }
+
   let prize, selectedPizza;
 
   if (!loading) {
@@ -125,7 +140,7 @@ export default function Order() {
           <h1>Loading</h1>
         </>
       ) : (
-        <Cart cart={cart} />
+        <Cart cart={cart} checkout={checkout} />
       )}
     </div>
   );
