@@ -1,0 +1,30 @@
+import { Link } from "@tanstack/react-router";
+import { Component } from "react";
+
+class ErrorBoundary extends Component {
+  state = { hasError: flase };
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+
+  componentDidCatch(error, info) {
+    console.error("some stupid error, you stupid", error, info);
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="error-boundary">
+          <h2>Uh oh!</h2>
+          <p>
+            There was an error with this listing. <Link to="/">Click here</Link>{" "}
+            to back to the home page.
+          </p>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
+export default ErrorBoundary;
